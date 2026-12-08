@@ -1,5 +1,5 @@
 -- Sprint 3
--- Run the sections in order using a fresh copy of the sample data.
+-- Run the sections in order. Bike 1 should already be sold and bike 2 should be unsold before starting.
 -- Section 2 uses two separate connections to bike_shop
 -- 1. Check if deleting and replacing a sale item allows a price change
 START TRANSACTION;
