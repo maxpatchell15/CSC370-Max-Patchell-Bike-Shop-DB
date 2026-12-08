@@ -2,16 +2,22 @@
 CSC370 UVic Course Project: Bike Shop Database
 
 ## Project Overview
-This project follows the development of a database for a bicycle shop using MySQL. 
-Core logic is to sell bicycles and track inventory. The initial entities to store 
-are bicycle models, individual bicycles, customers, and sales so the shop can 
+
+This project follows the development of a database for a bicycle shop using MySQL.
+The core logic is to sell bicycles and track inventory. The initial entities to store
+are bicycle models, individual bicycles, customers, and sales so the shop can
 identify available stock and review purchase history.
 
-The database now includes electric bicycle model details, technicians, and maintenance 
-records across eight tables. Sprint 2 adds customer spending queries, NULL examples, 
-a trigger protecting recorded sale prices, and an index experiment using a larger test dataset.
+The database now includes electric bicycle model details, technicians, and maintenance
+records across eight tables. 
+
+Sprint 2 added customer spending queries, NULL examples,
+a trigger that blocks updates to recorded sale prices, and an index experiment using a larger test dataset.
+
+Sprint 3 covers sale transactions, user permissions, and views. The final analysis includes a recovery example, explains the cost of using the date index, compares two plans for the November purchasers query, and reviews the normalisation of the sales tables.
 
 ## Requirements
+
 - Store bike brands and models, with each brand/model combination unique.
 - Identify each bicycle by a unique BikeID and link it to its model.
 - Allow individual bicycles to have different listed prices.
@@ -31,7 +37,7 @@ a trigger protecting recorded sale prices, and an index experiment using a large
 
 | File | Content |
 | --- | --- |
-| README.md | Project overview, requirements, and running instructions. |
+| README.md | Project overview, requirements, and file organisation. |
 | ERD.pdf | Conceptual design, including inheritance and a weak entity. |
 | relational_schema.md | Tables, keys, deletion rules, constraints, and ERD mapping. |
 | BCNF.md | Functional dependencies, closures, keys, and BCNF justification. |
@@ -44,6 +50,11 @@ a trigger protecting recorded sale prices, and an index experiment using a large
 | quality_assessment.md | Review of the eight design qualities, TA feedback, and remaining limitations. |
 | sprint1_plan.md | Original goals and success criteria submitted at kickoff. |
 | sprint2_plan.md | Submitted Sprint 2 goals covering Complex SQL Queries and Advanced SQL. |
+| sprint3_plan.md | Submitted Sprint 3 goals for transactions, access control, and query performance. |
+| sales.sql | Sale transactions, rollback, isolation across two connections, and a test of whether replacing a sale item can change its recorded price. |
+| access.sql | Inventory and maintenance views, user permissions, and tests of granting and revoking access. |
+| analysis.md | Sale consistency, log recovery, date-index costs, November query plans, and sales table normalisation. |
+| next_sprint.md | Hypothetical next-sprint goals and success criteria. |
 
 ## AI Usage
 GenAI will be used for this project under the restrictions provided by the course/project outline. It will be used mostly for formatting, and will be aptly described when used otherwise.
