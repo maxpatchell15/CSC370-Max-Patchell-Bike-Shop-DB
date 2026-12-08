@@ -1,8 +1,6 @@
 -- Sprint 3
 -- Run the sections in order using a fresh copy of the sample data.
--- Section 2 uses two separate connections to bike_s3.
-USE bike_s3;
-
+-- Section 2 uses two separate connections to bike_shop
 -- 1. Check if deleting and replacing a sale item allows a price change
 START TRANSACTION;
 
@@ -45,7 +43,7 @@ VALUES (2, @new_sale, 9000);
 -- Leave the sale open and switch to connection B
 
 -- 2b. Check if connection B can see the sale before it is committed
-USE bike_s3;
+USE bike_shop;
 SET TRANSACTION ISOLATION LEVEL READ COMMITTED;
 START TRANSACTION;
 
