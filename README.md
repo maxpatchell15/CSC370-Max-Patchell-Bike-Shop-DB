@@ -51,10 +51,11 @@ Sprint 3 covers sale transactions, user permissions, and views. The final analys
 | sprint1_plan.md | Original goals and success criteria submitted at kickoff. |
 | sprint2_plan.md | Submitted Sprint 2 goals covering Complex SQL Queries and Advanced SQL. |
 | sprint3_plan.md | Submitted Sprint 3 goals for transactions, access control, and query performance. |
+| sprint4(hypothetical)_plan.md | Hypothetical Sprint 4 goals and success criteria for checkout, normalisation, and query performance. |
 | sales.sql | Sale transactions, rollback, isolation across two connections, and a test of whether replacing a sale item can change its recorded price. |
 | access.sql | Inventory and maintenance views, user permissions, and tests of granting and revoking access. |
 | analysis.md | Sale consistency, log recovery, date-index costs, November query plans, and sales table normalisation. |
-| sprint4(hypothetical)_plan.md | Hypothetical Sprint 4 goals and success criteria for checkout, normalisation, and query performance. |
+
 
 ## AI Usage
 GenAI will be used for this project under the restrictions provided by the course/project outline. It will be used mostly for formatting, and will be aptly described when used otherwise.
