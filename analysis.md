@@ -18,7 +18,7 @@ Suppose bikes A and B start with listed prices of 100 and 200. The following ent
 
 At the time of the crash, suppose the prices on disk are A = 100 and B = 180. T1 committed, so I would redo its change and set A to 110. T2 had no commit entry, so I would undo its change and restore B to 200. The recovered prices are 110 and 200.
 
-## Date Index Saves
+## Date Index Performance 
 Assume one page per B+-tree node, an empty cache, and three levels in the tree. The leaves are linked, and the index contains everything needed for the lookup. I’m counting only index pages.
 
 For an exact lookup where the match is in one leaf, MySQL would read the root, one internal node, and the leaf. That takes 3 page reads. A range covering three consecutive leaves follows the same path to the first leaf, then reads two more leaves, for 5 reads in total. If many entries have the same date, even a lookup for one date can cross a leaf boundary.
@@ -44,7 +44,7 @@ Consider a sale line before splitting it into tables: `R(BikeID, SaleID, Custome
 Each dependency has one attribute on each side, and none of the four can be derived from the other three. For example, without `BikeID → PricePaid`, there is no way to determine the price from the remaining rules. A separate `BikeID → CustomerID` rule would be redundant because `BikeID` determines `SaleID`, which already determines `CustomerID`.
 `BikeID` determines the entire row and is the only candidate key under these rules. In the combined relation, `SaleID → SaleDate` violates 3NF because `SaleID` is not a superkey and `SaleDate` is not part of a candidate key. A sale with two bikes would repeat the date on both lines.
 
-In `SaleItem`, `BikeID` determines which sale the bike was part of and how much was paid for it. In `Sale`, `SaleID` determines the customer and the date. Splitting the data this way keeps all four dependencies. The join is lossless because each item matches exactly one sale by `SaleID`. Both tables meet BCNF, and therefore 3NF, because every nontrivial dependency within each table has a superkey on its left side.
+In `SaleItem`, `BikeID` determines which sale the bike was part of and how much was paid for it. In `Sale`, `SaleID` determines the customer and the date. Splitting the data this way keeps all four dependencies. The join is lossless because each item matches exactly one sale by `SaleID`. Both tables meet BCNF, and therefore 3NF, because every nontrivial functional dependency within each table has a superkey on its left side.
 
 For the 4NF example, suppose the shop tracks which technicians are authorised to service each model. In `ModelActivity(ModelID, BikeID, TechnicianID)`, the list of authorised technicians is independent of the list of bikes for that model. A model with two bikes and two authorised technicians would need four rows to record all the combinations.
 This gives two nontrivial multivalued dependencies, `ModelID ↠ BikeID` and `ModelID ↠ TechnicianID`. Since `ModelID` is not a superkey, the relation violates 4NF. Splitting it into model–bike pairs and model–technician pairs lets the shop record each fact once. In the actual `MaintenanceRecord` table, the technician identifies who performed a particular repair on a particular bike. Splitting those facts apart would lose that connection.
