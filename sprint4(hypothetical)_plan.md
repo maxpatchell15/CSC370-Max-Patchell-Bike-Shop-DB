@@ -1,6 +1,6 @@
 # Hypothetical Sprint 4 Plan
 
-In a further two weeks I would focus on preserving sale history and resolving the design questions raised by the TA.
+In a further two weeks I would focus on preserving sale history and resolving the design questions raised by the TA/Client.
 
 | When | Current limitation and course goal | Evidence I would collect |
 |---|---|---|
