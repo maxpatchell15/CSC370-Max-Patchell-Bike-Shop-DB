@@ -66,5 +66,5 @@ VALUES
     (4, 4, 1, '2026-12-02', 'Checked tyres');
 
 
--- 6. Remove the test users after recording the results (admin account)
+-- 6. Clean test accounts (admin)
 DROP USER 'shop_service'@'localhost', 'shop_stock'@'localhost';
