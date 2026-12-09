@@ -2,7 +2,7 @@
 
 In a further two weeks I would focus on preserving sale history and resolving the design questions raised by the TA/Client.
 
-| When | Current limitation and course goal | Evidence I would collect |
+| When | Current Limitation and Goal | Evidence Required |
 |---|---|---|
 | Week 1 | The update trigger leaves a delete and reinsert path. Build a checkout operation that commits a sale and its items together, enforces the completed sale rule and limits ordinary staff to permitted operations. This extends Backend Engineering Levels 1 and 2 and applies least privilege from security engineering. | Valid checkout commits. An empty checkout and a duplicate bike leave no partial sale. Two sessions attempt the same bike and exactly one succeeds. Staff can use the inventory view but cannot replace a recorded item. Revoke access and repeat the view test. Reconstruct one interrupted checkout from a log and compare with the expected rows. |
 | Week 1 | Extend the worked sales analysis to the remaining tables to develop Data Modelling Levels 2 and 3 by identifying dependencies and deciding whether a decomposition improves the design. | List candidate keys and a minimal dependency basis for each remaining table. Check 3NF and 4NF based on the identified dependencies and document projected dependencies for any proposed split. Record whether the analysis justifies a schema change. |
